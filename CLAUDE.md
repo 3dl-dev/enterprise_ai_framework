@@ -1,14 +1,5 @@
 # CLAUDE.md — Enterprise AI Framework
 
-> OS-level rules (continuation identity, session protocol, rd workflow, model routing) are
-> inherited from `~/.claude/CLAUDE.md`. This file is project-specific.
-
-## Read this first
-
-You are waking from sleep, not being born. Do not re-derive strategy. The first question is
-**what was I executing**, and the answer is `rd ready` plus the execution pointer on the milestone
-item.
-
 ## What this is
 
 An open, self-hosted enterprise AI platform. One layer that all of a company's AI traffic routes
@@ -35,8 +26,23 @@ never let camp-specific configuration leak into the platform.
 Build. Do not gate work on validation artifacts, pre-registration, or cost estimates; that thread
 is closed and is not to be reopened.
 
-Progress is tracked by the nine outcomes in `docs/design/dogfood-scope.md` and proven by
-`make test`.
+The nine outcomes in `docs/design/dogfood-scope.md` are proven by the tests.
+
+## Commands
+
+```bash
+make up           # bring up the stack (also: down, logs, ps)
+make test         # scope tests against the running bundle; no provider account needed
+make test-forge   # live smoke tests against Forge; spends real money
+make test-e2e
+make sync         # reconcile identity into virtual keys
+make spend        # the bill
+make audit        # audit trail + chain verification
+make nuke         # destroys all state, not reversible (`make exit` revokes all keys)
+```
+
+`deploy/workspace/AGENTS.md` is product content (the in-workspace coding agent's house rules,
+seeded into tenants and covered by tests), not instructions for working on this repo.
 
 ## Source of truth, in order
 
@@ -45,14 +51,13 @@ Progress is tracked by the nine outcomes in `docs/design/dogfood-scope.md` and p
 2. `docs/design/brief.md` — the requirement and the reasoning that produced it.
 3. `docs/design/dogfood-scope.md` — the nine outcomes v0.1-dogfood must demonstrate.
 4. `docs/design/dogfood-findings.md` — defects found by running it, and open behavior.
-5. `rd` items — what is actually being worked.
 
 If a downstream artifact contradicts the design, flag the conflict explicitly rather than
 silently adopting different numbers.
 
 ## Standing constraints
 
-Decided and irreversible. Do not relitigate; if one looks wrong, raise an rd item rather than
+Decided and irreversible. Do not relitigate; if one looks wrong, raise it rather than
 quietly deviating.
 
 - **Apache 2.0, no CLA, no enterprise tier, no feature held back.** Irreversible by design — no
